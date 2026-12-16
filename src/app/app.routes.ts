@@ -4,6 +4,7 @@ import { ArtForm } from './features/arts/pages/art-form/art-form';
 import { ArtDetails } from './features/arts/pages/art-details/art-details';
 import { RegisterComponent } from './features/auth/pages/register/register';
 import { LoginComponent } from './features/auth/pages/login/login';
+import { authGuard } from './core/auth/auth-guard';
 
 export const routes: Routes = [
     {
@@ -17,7 +18,7 @@ export const routes: Routes = [
     },
     {
         path: 'arts/new',
-        component: ArtForm
+        component: ArtForm, canActivate: [authGuard]
 
     },
     {
@@ -26,7 +27,7 @@ export const routes: Routes = [
     },
     {
         path: 'arts/:id/edit',
-        component: ArtForm
+        component: ArtForm, canActivate: [authGuard]
     },
     {
         path: 'register',

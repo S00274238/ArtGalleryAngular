@@ -4,6 +4,8 @@ import { inject, Injectable, input } from '@angular/core';
 import { Observable } from 'rxjs/internal/Observable';
 import { catchError, throwError } from 'rxjs';
 import { Router } from '@angular/router';
+import { environment } from '../../../../environments/environment';
+
 
 @Injectable({
   providedIn: 'root',
@@ -12,7 +14,7 @@ import { Router } from '@angular/router';
 export class ArtService {
 
   private http = inject(HttpClient);
-  private apiUrl = 'http://localhost:3000/api/v1/arts'; // this should be read from an env variable we will leave it for now.
+  private readonly apiUrl = `${environment.apiUri}/arts`
   private readonly router = inject(Router);
 
 

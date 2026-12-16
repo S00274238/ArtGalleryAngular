@@ -9,13 +9,20 @@ nav {
   padding: .85rem clamp(1.25rem, 5vw, 4rem);
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  flex-wrap: wrap;
   gap: 1rem;
 }
 
-.brand {
-  font: clamp(1.2rem, 3vw, 1.6rem) Georgia, serif;
-  text-decoration: none;
+.account-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .75rem;
+  min-width: 0;
+  margin-inline-start: auto;
 }
 
-.brand:hover { text-decoration: underline; }
+.account-name {
+  color: #655c50;
+  overflow-wrap: anywhere;
+}

@@ -1,14 +1,15 @@
-﻿<header class="site-header">
+<header class="site-header">
   <nav aria-label="Main navigation">
-    <a class="brand" routerLink="/arts">Art Gallery</a>
-    <a class="action" routerLink="/arts/new">Add artwork</a>
+    <a matButton="filled" [routerLink]="['/arts']">Art Gallery</a>
+    <div class="account-actions">
+      @if (auth.isAuthenticated()) {
+        <a matButton="filled" [routerLink]="['/arts/new']">Add Artwork</a>
+        <span class="account-name">{{ auth.currentUser()?.name }}</span>
+        <button matButton type="button" (click)="auth.logout()">Logout</button>
+      } @else {
+        <a matButton routerLink="/login">Login</a>
+      }
+    </div>
   </nav>
 </header>
-<span>{{ auth.currentUser()?.name }}</span>
-@if (auth.isAuthenticated()) {
-<!-- <span>{{ auth.currentUser()?.email }}</span> -->
-<button mat-button (click)="auth.logout()">Logout</button>
-} @else {
-<a mat-button routerLink="/login">Login</a>
-}
 <main><router-outlet /></main>

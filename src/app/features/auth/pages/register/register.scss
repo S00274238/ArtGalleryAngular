@@ -1,0 +1,20 @@
+.password-visibility {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  justify-self: start;
+  cursor: pointer;
+}
+
+.password-visibility input {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: #963c29;
+}
+
+.button-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+}

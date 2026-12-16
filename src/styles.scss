@@ -17,30 +17,30 @@ body {
 }
 
 * { box-sizing: border-box; }
-h1, h2, h3, p { margin: 0; }
-h1, h2, h3 { font-family: Georgia, serif; font-weight: 400; line-height: 1.1; }
+h1, h2, p { margin: 0; }
+h1, h2 { font-family: Georgia, serif; font-weight: 400; line-height: 1.1; }
 a { color: inherit; }
 :focus-visible { outline: 3px solid #b64c32; outline-offset: 4px; }
 
 .page { max-width: 75rem; margin-inline: auto; padding: clamp(1.25rem, 5vw, 4rem); }
-.action {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 2.75rem;
-  padding: .55rem 1rem;
-  border: 1px solid transparent;
-  border-radius: .35rem;
-  background: #963c29;
-  color: #fff;
-  font: inherit;
-  font-weight: 600;
-  text-decoration: none;
-  cursor: pointer;
+.auth-form {
+  display: grid;
+  gap: 1rem;
+  width: calc(100% - 2.5rem);
+  max-width: 32rem;
+  margin: clamp(1.25rem, 5vw, 4rem) auto;
+  padding: clamp(1.25rem, 5vw, 2.75rem);
+  border: 1px solid #ded7ca;
+  border-radius: .4rem;
+  background: #fffcf7;
 }
-.action:hover { background: #763020; }
-.action.secondary { background: transparent; color: #25231f; border-color: #bfb8aa; }
-.action.secondary:hover { background: #eae4d9; }
-.action:disabled { opacity: .65; cursor: default; }
+
+.auth-form :is(h1, h2) {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  margin-bottom: .5rem;
+}
+
+.auth-form mat-form-field { width: 100%; }
+
 .status { padding: 1.5rem; border: 1px solid #d8d0c3; background: #fffcf7; }
 .error { color: #8b3021; }

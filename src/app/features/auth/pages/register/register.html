@@ -1,4 +1,4 @@
-<form [formGroup]="userForm" (ngSubmit)="onSubmit()" class="user-form">
+<form [formGroup]="userForm" (ngSubmit)="onSubmit()" class="auth-form">
     <h2>User Details Form</h2>
 
     @if (saving()) {
@@ -38,7 +38,6 @@
     <mat-form-field appearance="outline">
         <mat-label>Password</mat-label>
         <input matInput type="password" formControlName="password" placeholder="e.g. ********" />
-        <input type="checkbox" (change)="togglePasswordVisibility()" /> Show Password
         @if (userForm.controls.password.hasError('required')) {
         <mat-error>Password is required</mat-error>
         } @else if (userForm.controls.password.hasError('minlength')) {
@@ -54,17 +53,21 @@
 
     </mat-form-field>
 
-
-
-
+    <label class="password-visibility">
+        <input type="checkbox" (change)="togglePasswordVisibility()" />
+        Show Password
+    </label>
 
     <!-- Action Buttons -->
-    @if (saveError(); as message) { <p role="alert">{{ message }}</p> }
+    @if (saveError(); as message) { <p class="error" role="alert">{{ message }}</p> }
     <div class="button-group">
         <button matButton="filled" type="submit" [disabled]="saving()">
             {{ saving() ? 'Saving...' : 'Save user' }}
         </button>
-        <a matButton routerLink="/users">Cancel</a>
+
+    </div>
+    <div>
+        <a matButton="filled" [routerLink]="['/login']">Already have an account? Login</a>
     </div>
 
 

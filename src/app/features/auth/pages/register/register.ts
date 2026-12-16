@@ -69,7 +69,7 @@ togglePasswordVisibility() {
       next: (response: any) => {
         this.snackBar.open(`${newUser.name} saved`, 'Close', { duration: 10000 });
         console.log('User added successfully:', response);
-        this.router.navigate(['/cars']);
+        this.router.navigate(['/arts']);
       },
 
       error: (err: Error) => {

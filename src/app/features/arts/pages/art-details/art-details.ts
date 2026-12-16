@@ -6,6 +6,7 @@ import { Art } from '../../models/art.model';
 import { LoadState, withLoadState } from '../../../../shared/load-state';
 import { Router, RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
+import { AuthCustomService } from "../../../../core/auth/auth-custom.service";
 
 
 @Component({
@@ -18,6 +19,8 @@ export class ArtDetails {
 
   private artService = inject(ArtService);
   private readonly router = inject(Router);
+  private authService = inject(AuthCustomService);
+  isAuthenicated = this.authService.isAuthenticated;
 
 
   readonly deleting = signal(false);

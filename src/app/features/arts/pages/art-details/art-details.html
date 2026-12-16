@@ -3,31 +3,38 @@
 
   @let s = state();
   @if (s.status === 'loading') {
-    <p class="status" role="status">Loading artwork…</p>
+  <p class="status" role="status">Loading artwork…</p>
   } @else if (s.status === 'error') {
-    <p class="status error" role="alert">{{ s.message }}</p>
+  <p class="status error" role="alert">{{ s.message }}</p>
   } @else {
-    <article>
-      <div class="artwork">
-        @if (s.data.imageUrl; as imageUrl) {
-          <img [src]="imageUrl" [alt]="s.data.name" />
-        } @else {
-          <span>Image unavailable</span>
-        }
-      </div>
-      <div class="details">
-        <h1>{{ s.data.name }}</h1>
-        <p class="metadata">{{ s.data.genre }} @if (s.data.year) { <span>· {{ s.data.year }}</span> }</p>
+  <article>
+    <div class="artwork">
+      @if (s.data.imageUrl; as imageUrl) {
+      <img [src]="imageUrl" [alt]="s.data.name" />
+      } @else {
+      <span>Image unavailable</span>
+      }
+    </div>
+    <div class="details">
+      <h1>{{ s.data.name }}</h1>
+      <p class="metadata">{{ s.data.genre }} @if (s.data.year) { <span>· {{ s.data.year }}</span> }</p>
+      <div class="actions">
         <div class="actions">
-          <a class="action" [routerLink]="['/arts', s.data._id, 'edit']">Edit artwork</a>
-          <button class="action secondary" type="button" (click)="deleteArt(s.data)" [disabled]="deleting()">
-            {{ deleting() ? 'Deleting…' : 'Delete' }}
+          @if (isAuthenicated()) {
+          <a matButton="filled" [routerLink]="['/arts', s.data._id, 'edit']">Edit</a>
+          <button matButton="outlined" (click)="deleteArt(s.data)" [disabled]="deleting()">
+            Delete
           </button>
+          }
+          @if (deleteError(); as message) {
+          <p class="error">{{ message }}</p>
+          }
         </div>
         @if (deleteError(); as message) {
-          <p class="error" role="alert">{{ message }}</p>
+        <p class="error" role="alert">{{ message }}</p>
         }
       </div>
-    </article>
+    </div>
+  </article>
   }
 </section>
